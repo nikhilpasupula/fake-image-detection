@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fake Image Detection using Deep Learning</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align:center;
+            background:#f5f5f5;
+        }
+
+        h1{
+            margin-top:20px;
+        }
+
+        .chart-container{
+            width:700px;
+            margin:auto;
+            margin-top:40px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>Fake Image Detection using Deep Learning</h1>
+<h3>Algorithm Performance Comparison</h3>
+
+<div class="chart-container">
+    <canvas id="lineChart"></canvas>
+</div>
+
+<div class="chart-container">
+    <canvas id="barChart"></canvas>
+</div>
+
+<script>
+
+const labels = ["CNN","VGG16","MobileNet","ResNet18 (Our Model)"];
+
+const accuracy = [82, 86, 88, 93];
+
+new Chart(document.getElementById("lineChart"),{
+    type:"line",
+    data:{
+        labels:labels,
+        datasets:[{
+            label:"Accuracy %",
+            data:accuracy,
+            borderColor:"blue",
+            fill:false
+        }]
+    }
+});
+
+new Chart(document.getElementById("barChart"),{
+    type:"bar",
+    data:{
+        labels:labels,
+        datasets:[{
+            label:"Accuracy %",
+            data:accuracy,
+            backgroundColor:["gray","gray","gray","green"]
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>
